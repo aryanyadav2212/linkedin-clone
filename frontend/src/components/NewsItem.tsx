@@ -1,21 +1,18 @@
-type NewsItemProps = {
+interface INewsItemProps {
   title: string;
   readers: string;
 };
 
-export function NewsItem({
-  title,
-  readers,
-}: NewsItemProps) {
+export function NewsItem(props: INewsItemProps) {
   return (
     <div>
 
       <h3 className="font-medium text-sm">
-        • {title}
+        • {props.title}
       </h3>
 
       <p className="text-xs text-gray-500">
-        {readers}
+        {props.readers}
       </p>
 
     </div>

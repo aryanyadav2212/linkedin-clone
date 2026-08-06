@@ -1,8 +1,9 @@
-import profileImage from "../assets/profileImages/Tony-Stark.jpg";
 import { Image, Video, FileText } from "lucide-react";
 import { CreatePostButton } from "./CreatePostButton.tsx";
-
-export function CreatePost() {
+interface ICreatePostProps {
+  profilePicture: string;
+}
+export function CreatePost(props: ICreatePostProps) {
   return (
     <div className="bg-white rounded-lg shadow-sm p-4">
 
@@ -10,7 +11,7 @@ export function CreatePost() {
       <div className="flex items-center gap-3">
 
         <img
-          src={profileImage}
+          src={props.profilePicture}
           alt="Profile"
           className="w-12 h-12 rounded-full object-cover"
         />

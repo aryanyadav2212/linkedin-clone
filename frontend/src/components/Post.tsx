@@ -1,8 +1,15 @@
-import profileImage from "../assets/profileImages/bruceWayne.jpg";
-import postImage from "../assets/posts/wayneInterprices.jpg";
 import { PostBottombar } from "./PostBottombar";
-
-export function Post() {
+interface IPost {
+  name : string,
+  profilePicture : string,
+  description : string,
+  content : string,
+  photo?: string,
+  updatedAt : string,
+  premium : boolean,
+  likeCount : number,
+}
+export function Post(props : IPost) {
   return (
     <article className="bg-white rounded-lg shadow-sm overflow-hidden">
 
@@ -12,18 +19,18 @@ export function Post() {
         {/* Left Section */}
         <div className="flex items-center gap-3">
           <img
-            src={profileImage}
-            alt="Bruce Wayne"
+            src={props.profilePicture}
+            alt={props.name}
             className="w-12 h-12 rounded-full object-cover"
           />
 
           <div className="flex flex-col">
             <h3 className="font-semibold text-gray-900">
-              Bruce Wayne
+              {props.name}
             </h3>
 
             <p className="text-sm text-gray-500">
-              CEO of Wayne Enterprises
+              {props.description}
             </p>
 
             <p className="text-xs text-gray-500">
@@ -42,14 +49,13 @@ export function Post() {
       {/* Description */}
       <div className="px-4 pb-3">
         <p className="text-gray-900">
-          Building the future of Gotham one innovation at a time.
-          Excited to announce our latest Wayne Enterprises initiative.
+          {props.content}
         </p>
       </div>
 
       {/* Post Image */}
       <img
-        src={postImage}
+        src={props.photo}
         alt="Wayne Enterprises"
         className="w-full max-h-[550px] object-cover"
       />
