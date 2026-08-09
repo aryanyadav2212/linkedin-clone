@@ -1,5 +1,5 @@
 import { PostBottombar } from "./PostBottombar";
-interface IPost {
+export interface IPost {
   name : string,
   profilePicture : string,
   description : string,
