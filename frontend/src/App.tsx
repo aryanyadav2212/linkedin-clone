@@ -1,30 +1,37 @@
-import { LeftSidebar } from "./components/LeftSidebar";
-import { CreatePost } from "./components/CreatePost";
-import { RightSidebar } from "./components/RightSidebar";
-import { Topbar } from "./components/Topbar";
-import profileImage from "./assets/profileImages/bruceWayne.jpg";
-import { Posts } from "./components/Posts";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AppShell } from "./components/layout/AppShell";
+import { AppProvider } from "./context/AppContext";
+import { HomePage } from "./pages/HomePage";
+import { JobsPage } from "./pages/JobsPage";
+import { NetworkPage } from "./pages/NetworkPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { NotificationsPage } from "./pages/NotificationsPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { SearchPage } from "./pages/SearchPage";
+import { SignInPage } from "./pages/SignInPage";
+import { SignUpPage } from "./pages/SignUpPage";
 
 function App() {
   return (
-    <div className="bg-gray-100 min-h-screen">
-      <Topbar />
+    <AppProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/signin" element={<SignInPage />} />
+          <Route path="/signup" element={<SignUpPage />} />
 
-      <div className="max-w-7xl mx-auto mt-6 flex gap-6">
-        <div className="w-1/4">
-          <LeftSidebar />
-        </div>
-
-        <div className="w-2/4 flex flex-col gap-4">
-          <CreatePost profilePicture={profileImage} />
-          <Posts />
-        </div>
-
-        <div className="w-1/4">
-          <RightSidebar />
-        </div>
-      </div>
-    </div>
+          <Route element={<AppShell />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/network" element={<NetworkPage />} />
+            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/notifications" element={<NotificationsPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/profile" element={<Navigate to="/profile/member-me" replace />} />
+            <Route path="/profile/:memberId" element={<ProfilePage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
 
